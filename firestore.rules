@@ -1,0 +1,190 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'linksundas981@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTierPair(tier, pkr) {
+      return (tier == 'Starter One-Page' && pkr == 'Rs 1,400') ||
+        (tier == 'Business Landing' && pkr == 'Rs 2,800') ||
+        (tier == 'Multi-Page Site' && pkr == 'Rs 4,200') ||
+        (tier == 'Interactive Brand Site' && pkr == 'Rs 5,700') ||
+        (tier == 'Flagship Custom Build' && pkr == 'Rs 13,600');
+    }
+
+    function isValidTid(tid) {
+      return tid is string && tid.size() >= 6 && tid.size() <= 24 && tid.matches('^[A-Za-z0-9]+$');
+    }
+
+    function isValidOrderCreate(data, orderId) {
+      return data.keys().hasAll([
+          'id', 'tier', 'pkr', 'business', 'city', 'contact',
+          'tid', 'notes', 'status', 'adminNote', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'tier', 'pkr', 'business', 'city', 'contact',
+          'tid', 'notes', 'status', 'adminNote', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == orderId &&
+        data.id.size() <= 32 &&
+        data.tier is string &&
+        data.tier.size() <= 64 &&
+        data.pkr is string &&
+        data.pkr.size() <= 32 &&
+        isValidTierPair(data.tier, data.pkr) &&
+        data.business is string &&
+        data.business.size() >= 1 &&
+        data.business.size() <= 120 &&
+        data.city is string &&
+        data.city.size() >= 1 &&
+        data.city.size() <= 80 &&
+        data.contact is string &&
+        data.contact.size() >= 3 &&
+        data.contact.size() <= 120 &&
+        isValidTid(data.tid) &&
+        data.notes is string &&
+        data.notes.size() <= 1000 &&
+        data.status == 'pending' &&
+        data.adminNote is string &&
+        data.adminNote.size() == 0 &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidOrderUpdate(data, prev) {
+      return data.keys().hasAll([
+          'id', 'tier', 'pkr', 'business', 'city', 'contact',
+          'tid', 'notes', 'status', 'adminNote', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'tier', 'pkr', 'business', 'city', 'contact',
+          'tid', 'notes', 'status', 'adminNote', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == prev.id &&
+        data.tier == prev.tier &&
+        data.pkr == prev.pkr &&
+        data.business == prev.business &&
+        data.city == prev.city &&
+        data.contact == prev.contact &&
+        data.tid == prev.tid &&
+        data.notes == prev.notes &&
+        data.createdAt == prev.createdAt &&
+        data.status is string &&
+        data.status in ['pending', 'confirmed', 'rejected'] &&
+        data.adminNote is string &&
+        data.adminNote.size() <= 300 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidTidDoc(data) {
+      return data.keys().hasAll(['orderId', 'createdAt']) &&
+        data.keys().hasOnly(['orderId', 'createdAt']) &&
+        isValidId(data.orderId) &&
+        data.orderId.size() <= 32 &&
+        data.createdAt == request.time;
+    }
+
+    function isValidOrderStatusCreate(data, orderId) {
+      return data.keys().hasAll(['orderId', 'tier', 'pkr', 'status', 'adminNote', 'updatedAt']) &&
+        data.keys().hasOnly(['orderId', 'tier', 'pkr', 'status', 'adminNote', 'updatedAt']) &&
+        data.orderId is string &&
+        data.orderId == orderId &&
+        data.orderId.size() <= 32 &&
+        data.tier is string &&
+        data.tier.size() <= 64 &&
+        data.pkr is string &&
+        data.pkr.size() <= 32 &&
+        isValidTierPair(data.tier, data.pkr) &&
+        data.status == 'pending' &&
+        data.adminNote is string &&
+        data.adminNote.size() == 0 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidOrderStatusUpdate(data, prev) {
+      return data.keys().hasAll(['orderId', 'tier', 'pkr', 'status', 'adminNote', 'updatedAt']) &&
+        data.keys().hasOnly(['orderId', 'tier', 'pkr', 'status', 'adminNote', 'updatedAt']) &&
+        data.orderId == prev.orderId &&
+        data.tier == prev.tier &&
+        data.pkr == prev.pkr &&
+        data.status is string &&
+        data.status in ['pending', 'confirmed', 'rejected'] &&
+        data.adminNote is string &&
+        data.adminNote.size() <= 300 &&
+        data.updatedAt == request.time;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(orderId) &&
+        isValidOrderCreate(incoming(), orderId) &&
+        existsAfter(/databases/$(database)/documents/tids/$(incoming().tid)) &&
+        existsAfter(/databases/$(database)/documents/order_status/$(orderId));
+      allow update: if isAdmin() &&
+        isValidId(orderId) &&
+        isValidOrderUpdate(incoming(), existing()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /tids/{tid} {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isValidTid(tid) &&
+        isValidTidDoc(incoming()) &&
+        existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId));
+      allow update: if false;
+      allow delete: if isAdmin() && isValidTid(tid);
+    }
+
+    match /order_status/{orderId} {
+      allow get: if isValidId(orderId);
+      allow list: if false;
+      allow create: if isValidId(orderId) &&
+        isValidOrderStatusCreate(incoming(), orderId) &&
+        existsAfter(/databases/$(database)/documents/orders/$(orderId));
+      allow update: if isAdmin() &&
+        isValidId(orderId) &&
+        isValidOrderStatusUpdate(incoming(), existing()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

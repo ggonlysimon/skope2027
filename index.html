@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>skope — Websites for Businesses in Pakistan</title>
+    <meta
+      name="description"
+      content="Custom, fast websites for local businesses across Pakistan. Built by Ibrahim in Islamabad, starting at Rs 1,400 via JazzCash with a 3-day refund window."
+    />
+    <meta property="og:title" content="skope — Websites for Businesses in Pakistan" />
+    <meta
+      property="og:description"
+      content="Custom, fast websites for local businesses across Pakistan. Starting at Rs 1,400 via JazzCash with a 3-day refund window."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --ink: #111111;
+        --mute: #9a9a9a;
+        --sub: #6e6e6e;
+        --line: rgba(17, 17, 17, 0.1);
+        --surface: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 660px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      canvas#dots {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      nav {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(12px, 2.2vw, 36px);
+        padding: 36px 20px 0;
+        font-size: 13.5px;
+      }
+
+      nav a {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .nav-link {
+        color: #3a3a3a;
+        transition: color 0.2s;
+      }
+
+      .nav-link:hover {
+        color: #000;
+      }
+
+      .nav-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 6px;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(17, 17, 17, 0.2);
+        color: var(--ink);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 18px;
+        right: 18px;
+        z-index: 5;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-menu.open {
+        display: flex;
+      }
+
+      .mobile-menu a {
+        padding: 10px 8px;
+        font-size: 14px;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .mobile-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .signin {
+        background: #111;
+        color: #fff;
+        padding: 10px 21px;
+        border-radius: 999px;
+        font-weight: 500;
+        transition: transform 0.25s;
+      }
+
+      .signin:hover {
+        transform: translateY(-1px);
+      }
+
+      .copy {
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        top: 24.5%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: min(92vw, 740px);
+      }
+
+      .copy h1 {
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 1.04;
+        font-size: clamp(38px, 3.75vw, 68px);
+        color: var(--ink);
+      }
+
+      .copy h1 span {
+        display: block;
+        color: var(--mute);
+      }
+
+      .copy p {
+        margin: 20px auto 0;
+        max-width: 390px;
+        color: var(--sub);
+        font-size: clamp(13px, 1.02vw, 15.5px);
+        line-height: 1.45;
+      }
+
+      .cta {
+        display: inline-block;
+        position: relative;
+        margin-top: clamp(34px, 3.6vw, 52px);
+      }
+
+      .cta::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: -6px;
+        height: 16px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+        filter: blur(9px);
+        opacity: 0.85;
+        z-index: 0;
+        pointer-events: none;
+        transition: opacity 0.3s, filter 0.3s, bottom 0.3s;
+      }
+
+      .cta a {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        background: #111;
+        color: #fff;
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 11px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: transform 0.3s;
+      }
+
+      .cta:hover::before {
+        opacity: 1;
+        filter: blur(12px);
+        bottom: -9px;
+      }
+
+      .cta:hover a {
+        transform: translateY(-1px);
+      }
+
+      .logos {
+        position: absolute;
+        z-index: 3;
+        bottom: clamp(28px, 6vh, 64px);
+        left: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(24px, 4.2vw, 56px);
+        padding: 0 16px;
+        color: #7c7c7c;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.2s;
+      }
+
+      .logo:hover {
+        color: var(--ink);
+      }
+
+      .logo svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      /* Editorial sections below the fold */
+      main {
+        position: relative;
+        z-index: 2;
+        background: var(--bg);
+      }
+
+      .wrap {
+        width: min(92vw, 1080px);
+        margin: 0 auto;
+        padding: 88px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        margin-bottom: 48px;
+      }
+
+      .kicker {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--sub);
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(26px, 2.8vw, 40px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        max-width: 520px;
+      }
+
+      .section-note {
+        max-width: 360px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--sub);
+      }
+
+      /* Services list */
+      .cap-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+      }
+
+      .cap-item {
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .cap-num {
+        font-size: 12px;
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 12px;
+      }
+
+      .cap-item h3 {
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+
+      .cap-item p {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--sub);
+      }
+
+      .cap-meta {
+        margin-top: 12px;
+        font-size: 12.5px;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* Pricing tiers */
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .tier-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 18px;
+        cursor: pointer;
+        font-family: inherit;
+        color: var(--ink);
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .tier-card:hover {
+        border-color: rgba(17, 17, 17, 0.35);
+        transform: translateY(-2px);
+      }
+
+      .tier-card.active {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 1px var(--ink);
+      }
+
+      .tier-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--sub);
+        margin-bottom: 8px;
+      }
+
+      .tier-price {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 4px;
+      }
+
+      .tier-usd {
+        font-size: 12px;
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 16px;
+      }
+
+      .tier-desc {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--sub);
+        margin-bottom: 20px;
+      }
+
+      .tier-action {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      /* Order panel */
+      .order-box {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      .order-box h3 {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .order-box p {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--sub);
+        margin-bottom: 20px;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--sub);
+        margin-bottom: 6px;
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 13.5px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .field textarea {
+        resize: vertical;
+        min-height: 76px;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--ink);
+      }
+
+      .field-full {
+        margin-top: 12px;
+      }
+
+      .form-error {
+        display: none;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #b42318;
+      }
+
+      .form-error.visible {
+        display: block;
+      }
+
+      .order-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .order-side {
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .jazzcash-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .jazzcash-label {
+        font-size: 12px;
+        color: var(--sub);
+        margin-bottom: 3px;
+      }
+
+      .jazzcash-val {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .spec-list {
+        padding-top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      .spec-row span {
+        color: var(--sub);
+      }
+
+      .spec-row strong {
+        color: var(--ink);
+        font-weight: 500;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .order-confirm {
+        display: none;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .order-confirm.visible {
+        display: block;
+      }
+
+      .order-confirm h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .order-confirm p {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--sub);
+        margin-bottom: 12px;
+      }
+
+      .status-line {
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--ink);
+      }
+
+      .status-line[data-status='confirmed'] {
+        color: #166534;
+      }
+
+      .status-line[data-status='rejected'] {
+        color: #b42318;
+      }
+
+      .lookup-box {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .lookup-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--sub);
+        margin-bottom: 6px;
+      }
+
+      .lookup-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .lookup-row input {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+
+      .lookup-row input:focus {
+        border-color: var(--ink);
+      }
+
+      .lookup-result {
+        margin-top: 8px;
+        margin-bottom: 0 !important;
+        font-size: 12.5px !important;
+        line-height: 1.45;
+        color: var(--sub);
+      }
+
+      .btn-dark {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.2s, opacity 0.2s;
+      }
+
+      .btn-dark:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-dark:disabled,
+      .btn-light:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-light {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid rgba(17, 17, 17, 0.22);
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color 0.2s;
+      }
+
+      .btn-light:hover {
+        border-color: var(--ink);
+      }
+
+      /* Payment & About grid */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+
+      .info-block h3 {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        margin-bottom: 10px;
+      }
+
+      .info-block p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--sub);
+      }
+
+      .info-block a {
+        display: inline-block;
+        margin-top: 12px;
+        font-size: 13.5px;
+        font-weight: 500;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.25);
+        padding-bottom: 2px;
+      }
+
+      .info-block a:hover {
+        border-color: var(--ink);
+      }
+
+      footer {
+        width: min(92vw, 1080px);
+        margin: 0 auto;
+        padding: 28px 0 44px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .footer-links a,
+      .footer-admin-btn {
+        text-decoration: none;
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .footer-links a:hover,
+      .footer-admin-btn:hover {
+        color: var(--ink);
+      }
+
+      /* Admin Verification Modal */
+      .admin-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(17, 17, 17, 0.45);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .admin-modal.open {
+        display: flex;
+      }
+
+      .admin-panel {
+        width: min(100%, 720px);
+        max-height: 86vh;
+        overflow-y: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px;
+      }
+
+      .admin-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+
+      .admin-head h3 {
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .admin-auth-box p {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--sub);
+        margin-bottom: 16px;
+      }
+
+      .admin-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .admin-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .admin-filter {
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--sub);
+        cursor: pointer;
+      }
+
+      .admin-filter.active {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+
+      .admin-toolbar-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .admin-orders-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .admin-order-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .admin-order-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .admin-order-meta {
+        font-size: 12px;
+        color: var(--mute);
+        margin-top: 2px;
+      }
+
+      .admin-status-text {
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .admin-status-text[data-status='confirmed'] {
+        color: #166534;
+      }
+
+      .admin-status-text[data-status='rejected'] {
+        color: #b42318;
+      }
+
+      .admin-tid-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--bg);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .admin-order-details {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--sub);
+      }
+
+      .admin-note-input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 13px;
+      }
+
+      .admin-order-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .admin-mini-btn {
+        padding: 7px 14px;
+        font-size: 12.5px;
+      }
+
+      .admin-empty {
+        font-size: 13.5px;
+        color: var(--sub);
+        padding: 16px 0;
+      }
+
+      @media (max-width: 960px) {
+        .cap-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .tier-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .order-box {
+          grid-template-columns: 1fr;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .copy {
+          top: 20%;
+        }
+
+        .logos {
+          gap: 14px 24px;
+          font-size: 13px;
+        }
+
+        .wrap {
+          padding: 60px 0;
+        }
+
+        .cap-grid,
+        .tier-grid,
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          justify-content: space-between;
+          padding: 22px 18px 0;
+        }
+
+        .nav-link {
+          display: none;
+        }
+
+        .brand {
+          margin-right: 0;
+        }
+
+        .nav-right {
+          margin-left: 0;
+        }
+
+        .menu-toggle {
+          display: inline-block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero" id="top">
+      <canvas id="dots"></canvas>
+
+      <nav aria-label="Primary">
+        <a href="#top" class="brand">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1a7 7 0 00-7 7h3.2A3.8 3.8 0 018 4.2H15V1H8zm0 14a7 7 0 007-7h-3.2A3.8 3.8 0 018 11.8H1V15h7z" />
+          </svg>
+          skope
+        </a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#policy" class="nav-link">Policy</a>
+        <a href="https://mohammadibrahim.ai.studio" target="_blank" rel="noopener noreferrer" class="nav-link">Portfolio</a>
+        <a href="https://discord.gg/R9BHeEzh" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
+        <div class="nav-right">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+          <a href="#pricing" class="signin">Order Website</a>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#policy">Policy</a>
+        <a href="https://mohammadibrahim.ai.studio" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <a href="https://discord.gg/R9BHeEzh" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+
+      <div class="copy">
+        <h1>
+          <span>Websites Built</span>
+          For Local Brands.
+        </h1>
+        <p>Clean, custom websites for businesses across Pakistan. Starting at Rs 1,400 with JazzCash and a 3-day refund window.</p>
+        <div class="cta">
+          <a href="#pricing">See Pricing &amp; Order</a>
+        </div>
+      </div>
+
+      <div class="logos" aria-label="Tools and platforms we build with">
+        <span class="logo" title="Claude" aria-label="Claude">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l1.6 6.2L19 4.5l-3.7 5.4L21.5 12l-6.2 1.6L19 19.5l-5.4-3.7L12 22l-1.6-6.2L5 19.5l3.7-5.4L2.5 12l6.2-1.6L5 4.5l5.4 3.7z" />
+          </svg>
+        </span>
+        <span class="logo" title="ChatGPT" aria-label="ChatGPT">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.28 9.82a5.98 5.98 0 00-.52-4.91 6.05 6.05 0 00-6.51-2.9A6.07 6.07 0 0010.7 0a6.05 6.05 0 00-5.77 4.18 5.99 5.99 0 00-4 2.9 6.05 6.05 0 00.74 7.09 5.98 5.98 0 00.51 4.91 6.05 6.05 0 006.52 2.9A5.99 5.99 0 0013.26 24a6.06 6.06 0 005.77-4.18 5.99 5.99 0 004-2.9 6.05 6.05 0 00-.75-7.1zm-9.02 12.6a4.47 4.47 0 01-2.88-1.04l.14-.08 4.78-2.76a.78.78 0 00.39-.68v-6.74l2.02 1.17a.07.07 0 01.04.06v5.58a4.5 4.5 0 01-4.49 4.49zm-9.66-4.13a4.47 4.47 0 01-.54-3.01l.14.09 4.78 2.76a.77.77 0 00.78 0l5.84-3.37v2.33a.08.08 0 01-.03.06L9.74 19.9a4.5 4.5 0 01-6.14-1.65zM2.34 7.9a4.49 4.49 0 012.37-1.97V11.6a.77.77 0 00.39.68l5.81 3.35-2.02 1.17a.08.08 0 01-.07 0l-4.83-2.79A4.5 4.5 0 012.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 01.07 0l4.83 2.79a4.49 4.49 0 01-.68 8.1v-5.67a.79.79 0 00-.4-.67zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 00-.79 0L9.41 9.23V6.9a.07.07 0 01.03-.06l4.83-2.79a4.5 4.5 0 016.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 01-.04-.06V6.07a4.5 4.5 0 017.38-3.45l-.14.08-4.78 2.76a.78.78 0 00-.4.68v6.72zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z" />
+          </svg>
+        </span>
+        <span class="logo" title="Google AI Studio" aria-label="Google AI Studio">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10zm7 0c.2 1.8 1.5 3.1 3.3 3.3-1.8.2-3.1 1.5-3.3 3.3-.2-1.8-1.5-3.1-3.3-3.3 1.8-.2 3.1-1.5 3.3-3.3z" />
+          </svg>
+        </span>
+        <span class="logo" title="Motionaites" aria-label="Motionaites">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 6l6-3.5v15L3 21V6zm8 2.5l5-3v13l-5 3v-13zm7 2.5l4-2.4v10L18 21V11z" />
+          </svg>
+        </span>
+        <span class="logo" title="Vercel" aria-label="Vercel">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3L22 20H2L12 3z" />
+          </svg>
+        </span>
+        <span class="logo" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5a10.5 10.5 0 00-3.32 20.46c.53.1.72-.23.72-.5v-1.77c-2.91.63-3.52-1.4-3.52-1.4-.48-1.2-1.16-1.52-1.16-1.52-.95-.65.07-.64.07-.64 1.05.07 1.6 1.08 1.6 1.08.93 1.6 2.45 1.14 3.05.87.1-.68.36-1.14.66-1.4-2.33-.27-4.78-1.16-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.1-.26-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.08a10 10 0 015.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.44.21 2.51.1 2.77.68.74 1.08 1.67 1.08 2.82 0 4.03-2.45 4.91-4.79 5.17.38.32.71.96.71 1.94v2.88c0 .27.19.6.73.5A10.5 10.5 0 0012 1.5z" />
+          </svg>
+        </span>
+        <span class="logo" title="Canva" aria-label="Canva">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.6 12.9c-.8 1.3-2.1 2.1-3.7 2.1-2.5 0-4.3-2-4.3-4.9 0-3 1.9-5.1 4.5-5.1 1.5 0 2.7.7 3.3 1.8l-1.8 1c-.3-.6-.8-1-1.5-1-1.4 0-2.3 1.2-2.3 3.2 0 1.9.8 3.1 2.2 3.1.8 0 1.4-.4 1.8-1.1l1.8.9z" />
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <main>
+      <section class="wrap" id="services">
+        <div class="section-head">
+          <div>
+            <p class="kicker">What Skope Builds</p>
+            <h2>Focused on fast, reliable websites for Pakistani businesses.</h2>
+          </div>
+          <p class="section-note">
+            Run by Ibrahim in Islamabad with 8 months of hands-on web experience. Client projects are currently open for websites across Pakistan, with 3D sites, AI agents, and Discord systems on the roadmap.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-item">
+            <div class="cap-num">01</div>
+            <h3>Business Websites</h3>
+            <p>Clean landing pages and multi-page sites built to look credible on phones and laptops.</p>
+            <div class="cap-meta">Open now · Pakistan only</div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-num">02</div>
+            <h3>3D Web Experiences</h3>
+            <p>Interactive product showcases and spatial layouts for brands that want depth and motion.</p>
+            <div class="cap-meta">Custom scope</div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-num">03</div>
+            <h3>AI Agents</h3>
+            <p>Automated assistants and workflow tools tailored for customer replies and internal tasks.</p>
+            <div class="cap-meta">Custom scope</div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-num">04</div>
+            <h3>Discord Bots &amp; Servers</h3>
+            <p>Structured communities and utility bots like Skope Utilities for pricing, onboarding, and orders.</p>
+            <div class="cap-meta">Live in Skope server</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="pricing">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Transparent Pricing</p>
+            <h2>Five straightforward tiers in PKR. No hidden fees.</h2>
+          </div>
+          <p class="section-note">
+            Currently accepting PKR via JazzCash for businesses in Pakistan. USD pricing will come out soon. Place your order directly below or on Discord.
+          </p>
+        </div>
+
+        <div class="tier-grid" role="radiogroup" aria-label="Website packages">
+          <button type="button" class="tier-card active" data-tier="Starter One-Page" data-pkr="Rs 1,400" data-usd="USD pricing coming soon">
+            <div>
+              <div class="tier-name">Starter</div>
+              <div class="tier-price">Rs 1,400</div>
+              <div class="tier-usd">USD pricing coming soon</div>
+              <p class="tier-desc">Single-page business profile with mobile layout, core offer, and direct contact links.</p>
+            </div>
+            <span class="tier-action">Selected</span>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="Business Landing" data-pkr="Rs 2,800" data-usd="USD pricing coming soon">
+            <div>
+              <div class="tier-name">Standard</div>
+              <div class="tier-price">Rs 2,800</div>
+              <div class="tier-usd">USD pricing coming soon</div>
+              <p class="tier-desc">Multi-section landing page with structured services, trust details, and clean call to action.</p>
+            </div>
+            <span class="tier-action">Select tier</span>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="Multi-Page Site" data-pkr="Rs 4,200" data-usd="USD pricing coming soon">
+            <div>
+              <div class="tier-name">Growth</div>
+              <div class="tier-price">Rs 4,200</div>
+              <div class="tier-usd">USD pricing coming soon</div>
+              <p class="tier-desc">Up to 4 tailored pages covering services, gallery or menu, location, and inquiries.</p>
+            </div>
+            <span class="tier-action">Select tier</span>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="Interactive Brand Site" data-pkr="Rs 5,700" data-usd="USD pricing coming soon">
+            <div>
+              <div class="tier-name">Studio</div>
+              <div class="tier-price">Rs 5,700</div>
+              <div class="tier-usd">USD pricing coming soon</div>
+              <p class="tier-desc">Custom interactive layout with subtle motion, sharp typography, and full mobile polish.</p>
+            </div>
+            <span class="tier-action">Select tier</span>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="Flagship Custom Build" data-pkr="Rs 13,600" data-usd="USD pricing coming soon">
+            <div>
+              <div class="tier-name">Flagship</div>
+              <div class="tier-price">Rs 13,600</div>
+              <div class="tier-usd">USD pricing coming soon</div>
+              <p class="tier-desc">Bespoke flagship website with advanced interactive visuals, custom flows, or 3D elements.</p>
+            </div>
+            <span class="tier-action">Select tier</span>
+          </button>
+        </div>
+
+        <div class="order-box">
+          <form id="order-form" novalidate>
+            <h3>Place an order</h3>
+            <p>Send payment to the JazzCash account on the right, enter your Transaction ID below, and submit your order.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="biz-name">Business name</label>
+                <input id="biz-name" type="text" placeholder="e.g. Margalla Roasters" required />
+              </div>
+              <div class="field">
+                <label for="biz-city">City</label>
+                <input id="biz-city" type="text" placeholder="e.g. Islamabad" required />
+              </div>
+            </div>
+
+            <div class="field-row field-full">
+              <div class="field">
+                <label for="biz-contact">WhatsApp, phone, or email</label>
+                <input id="biz-contact" type="text" placeholder="e.g. 0300-1234567" required />
+              </div>
+              <div class="field">
+                <label for="biz-tid">JazzCash Transaction ID (required)</label>
+                <input id="biz-tid" type="text" placeholder="e.g. 0928172635" required />
+              </div>
+            </div>
+
+            <div class="field field-full">
+              <label for="biz-notes">Project notes (optional)</label>
+              <textarea id="biz-notes" placeholder="Pages, links, or style preferences"></textarea>
+            </div>
+
+            <div class="form-error" id="form-error">Please enter your business name, city, contact details, and JazzCash Transaction ID.</div>
+
+            <div class="order-actions">
+              <button type="submit" class="btn-dark" id="submit-order">Place Order</button>
+              <a
+                class="btn-light"
+                href="https://discord.gg/R9BHeEzh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Or Order on Discord
+              </a>
+            </div>
+          </form>
+
+          <div class="order-side">
+            <div class="jazzcash-row">
+              <div>
+                <div class="jazzcash-label">JazzCash</div>
+                <div class="jazzcash-val">03253966799 · Sundas Shafique</div>
+              </div>
+              <button type="button" class="btn-light" id="copy-jc">Copy Number</button>
+            </div>
+
+            <div class="spec-list">
+              <div class="spec-row">
+                <span>Package</span>
+                <strong id="selected-tier-label">Starter One-Page</strong>
+              </div>
+              <div class="spec-row">
+                <span>Total</span>
+                <strong id="selected-price-label">Rs 1,400</strong>
+              </div>
+              <div class="spec-row">
+                <span>USD pricing</span>
+                <strong>Coming soon</strong>
+              </div>
+              <div class="spec-row">
+                <span>Refund window</span>
+                <strong>3 days</strong>
+              </div>
+            </div>
+
+            <div class="order-confirm" id="order-confirm" aria-live="polite">
+              <h4 id="confirm-title">Order submitted</h4>
+              <div class="status-line" id="confirm-status" data-status="pending">Status: Pending verification</div>
+              <p id="confirm-body"></p>
+              <button type="button" class="btn-light" id="reset-order">Place another order</button>
+            </div>
+
+            <div class="lookup-box">
+              <label class="lookup-label" for="lookup-order-id">Check existing order status</label>
+              <div class="lookup-row">
+                <input id="lookup-order-id" type="text" placeholder="e.g. SKP-48219" />
+                <button type="button" class="btn-light" id="lookup-btn">Check</button>
+              </div>
+              <p class="lookup-result" id="lookup-result"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="policy">
+        <div class="section-head">
+          <div>
+            <p class="kicker">How It Works</p>
+            <h2>Simple payment, clear protection, direct communication.</h2>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-block">
+            <h3>JazzCash Upfront</h3>
+            <p>
+              Full payment is sent via JazzCash to 03253966799 (Sundas Shafique) before work starts. Currently in PKR for Pakistan clients — USD pricing will come out soon.
+            </p>
+          </div>
+          <div class="info-block">
+            <h3>3-Day Refund Window</h3>
+            <p>
+              Every website order includes a 3-day refund window so local business owners never feel locked into something that does not fit their needs.
+            </p>
+          </div>
+          <div class="info-block">
+            <h3>Built by Ibrahim</h3>
+            <p>
+              Based in Islamabad with 8 months of focused web design and build experience. View recent work or join the Discord server to get started today.
+            </p>
+            <a href="https://mohammadibrahim.ai.studio" target="_blank" rel="noopener noreferrer">
+              mohammadibrahim.ai.studio
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>skope · Islamabad, Pakistan</span>
+      <div class="footer-links">
+        <a href="https://mohammadibrahim.ai.studio" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <a href="https://discord.gg/R9BHeEzh" target="_blank" rel="noopener noreferrer">Discord</a>
+        <button type="button" class="footer-admin-btn" id="open-admin">Admin</button>
+      </div>
+    </footer>
+
+    <div class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-dialog-title">
+      <div class="admin-panel">
+        <div class="admin-head">
+          <h3 id="admin-dialog-title">Order Verification</h3>
+          <button type="button" class="btn-light admin-mini-btn" id="close-admin">Close</button>
+        </div>
+
+        <div class="admin-auth-box" id="admin-signed-out">
+          <p>Sign in with your Google admin account to verify JazzCash Transaction IDs and confirm orders.</p>
+          <button type="button" class="btn-dark" id="admin-google-signin">Sign in with Google</button>
+        </div>
+
+        <div class="admin-auth-box" id="admin-wrong-account" style="display: none;">
+          <p>Signed in as <strong id="admin-wrong-email"></strong>. Order confirmation is restricted to the Skope owner account.</p>
+          <button type="button" class="btn-light" id="admin-signout-wrong">Sign out</button>
+        </div>
+
+        <div id="admin-dashboard" style="display: none;">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <button type="button" class="admin-filter active" data-filter="all">All</button>
+              <button type="button" class="admin-filter" data-filter="pending">Pending</button>
+              <button type="button" class="admin-filter" data-filter="confirmed">Confirmed</button>
+              <button type="button" class="admin-filter" data-filter="rejected">Rejected</button>
+            </div>
+            <div class="admin-toolbar-actions">
+              <button type="button" class="btn-light admin-mini-btn" id="admin-refresh">Refresh</button>
+              <button type="button" class="btn-light admin-mini-btn" id="admin-signout">Sign out</button>
+            </div>
+          </div>
+
+          <div class="admin-orders-list" id="admin-orders-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const SHEET_URL =
+          'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261030_025250_100df7b8-31fd-4614-aa4a-c1b7d5b6b273.png&w=1600&q=85';
+
+        const SRC = {
+          LA: [0, 0.06, 0.47, 0.40],
+          RA: [0.53, 0.06, 0.47, 0.40],
+          LB: [0, 0.55, 0.47, 0.40],
+          RB: [0.53, 0.55, 0.47, 0.40],
+        };
+
+        const LOOP = 20;
+        const LEVELS = [0, 0.26, 0.52, 0.78, 1];
+        const TAU = Math.PI * 2;
+        const HAND_ASPECT = (0.40 * 1520) / (0.47 * 2688);
+
+        const hero = document.querySelector('.hero');
+        const canvas = document.getElementById('dots');
+        const ctx = canvas.getContext('2d');
+
+        const fA = document.createElement('canvas');
+        const fB = document.createElement('canvas');
+        const ctxA = fA.getContext('2d', { willReadFrequently: true });
+        const ctxB = fB.getContext('2d', { willReadFrequently: true });
+
+        let W = 0;
+        let H = 0;
+        let DPR = 1;
+        let step = 7;
+        let rowStep = 14.35;
+        let cols = 0;
+        let rows = 0;
+        let R = 3.22;
+        let seeds = new Float32Array(0);
+        let tiles = null;
+
+        function clamp(x, lo, hi) {
+          return x < lo ? lo : x > hi ? hi : x;
+        }
+
+        function fract(x) {
+          return x - Math.floor(x);
+        }
+
+        function hash(a, b) {
+          return fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453);
+        }
+
+        function smooth(a, b, x) {
+          const u = clamp((x - a) / (b - a), 0, 1);
+          return u * u * (3 - 2 * u);
+        }
+
+        function mixAt(t, on, off, dur) {
+          return smooth(on, on + dur, t) * (1 - smooth(off, off + dur, t));
+        }
+
+        function resize() {
+          W = hero.clientWidth || window.innerWidth;
+          H = hero.clientHeight || window.innerHeight;
+          DPR = Math.min(2, window.devicePixelRatio || 1);
+
+          canvas.width = Math.round(W * DPR);
+          canvas.height = Math.round(H * DPR);
+
+          step = Math.max(5, W / 205);
+          rowStep = step * 2.05;
+          cols = Math.ceil(W / step);
+          rows = Math.ceil(H / rowStep);
+          R = step * 0.46;
+
+          fA.width = cols;
+          fA.height = rows;
+          fB.width = cols;
+          fB.height = rows;
+
+          seeds = new Float32Array(cols * rows);
+          for (let j = 0; j < rows; j++) {
+            const rowBias = 0.45 * hash(j * 3.1, 7.7);
+            const rowOff = j * cols;
+            for (let i = 0; i < cols; i++) {
+              seeds[rowOff + i] = 0.55 * hash(i, j) + rowBias;
+            }
+          }
+        }
+
+        function buildTiles(img) {
+          const sw = img.naturalWidth;
+          const sh = img.naturalHeight;
+          const out = {};
+
+          for (const key in SRC) {
+            const [fx, fy, fw, fh] = SRC[key];
+            const sx = fx * sw;
+            const sy = fy * sh;
+            const sWidth = fw * sw;
+            const sHeight = fh * sh;
+
+            const tw = 420;
+            const th = Math.round(tw * (sHeight / sWidth));
+
+            const tc = document.createElement('canvas');
+            tc.width = tw;
+            tc.height = th;
+            const tctx = tc.getContext('2d');
+            tctx.imageSmoothingEnabled = true;
+            tctx.imageSmoothingQuality = 'high';
+            tctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, tw, th);
+            out[key] = tc;
+          }
+
+          return out;
+        }
+
+        function drawHand(fctx, tile, isLeft, a, hw, hh, cy) {
+          const ph = isLeft ? 0 : Math.PI;
+          const reach = (0.035 * Math.sin(a + ph) + 0.012 * Math.sin(2 * a + 1.3 + ph)) * W;
+          const scale = 1 + 0.07 * Math.sin(a + 0.9 + ph);
+          const rot = (isLeft ? 1 : -1) * 0.045 * Math.sin(a + 2.1 + ph);
+          const x = isLeft ? reach - W * 0.045 : W - hw + W * 0.045 - reach;
+          const px = isLeft ? 0 : W;
+
+          fctx.save();
+          fctx.scale(cols / W, rows / H);
+          fctx.translate(px, cy);
+          fctx.rotate(rot);
+          fctx.scale(scale, scale);
+          fctx.translate(-px, -cy);
+          fctx.drawImage(tile, x, cy - hh / 2, hw, hh);
+          fctx.restore();
+        }
+
+        function render(timeSec) {
+          if (!W || !H) resize();
+
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+
+          if (!tiles) return;
+
+          const t = ((timeSec % LOOP) + LOOP) % LOOP;
+          const a = (TAU * t) / LOOP;
+          const portrait = H > W;
+          const hw = W * (portrait ? 0.66 : 0.53);
+          const hh = hw * HAND_ASPECT;
+          const cy = H * (portrait ? 0.66 : 0.54);
+
+          ctxA.globalCompositeOperation = 'source-over';
+          ctxA.fillStyle = '#ffffff';
+          ctxA.fillRect(0, 0, cols, rows);
+          ctxA.globalCompositeOperation = 'multiply';
+          drawHand(ctxA, tiles.LA, true, a, hw, hh, cy);
+          drawHand(ctxA, tiles.RA, false, a, hw, hh, cy);
+
+          ctxB.globalCompositeOperation = 'source-over';
+          ctxB.fillStyle = '#ffffff';
+          ctxB.fillRect(0, 0, cols, rows);
+          ctxB.globalCompositeOperation = 'multiply';
+          drawHand(ctxB, tiles.LB, true, a, hw, hh, cy);
+          drawHand(ctxB, tiles.RB, false, a, hw, hh, cy);
+
+          const dA = ctxA.getImageData(0, 0, cols, rows).data;
+          const dB = ctxB.getImageData(0, 0, cols, rows).data;
+
+          const mL = mixAt(t, 6.2, 14.6, 1.6);
+          const mR = mixAt(t, 2.4, 10.4, 1.6);
+          const halfCols = cols / 2;
+          const tick = Math.floor(t * 7);
+          const qxScale = portrait ? 0.44 : 0.2;
+          const qyCenter = portrait ? 0.33 : 0.385;
+
+          ctx.fillStyle = '#0d0d0d';
+          ctx.beginPath();
+
+          for (let j = 0; j < rows; j++) {
+            let shift = 0;
+            if (hash(j, tick) > 0.965) {
+              shift = Math.round((hash(tick, j) - 0.5) * 8);
+            }
+
+            const y = (j + 0.5) * rowStep;
+            const ey = (y / H - qyCenter) / 0.085;
+            const rowOff = j * cols;
+
+            for (let i = 0; i < cols; i++) {
+              const seed = seeds[rowOff + i];
+              const m = i < halfCols ? mL : mR;
+              const useB = seed < m;
+              const si = clamp(i - shift, 0, cols - 1);
+              const lum = (useB ? dB : dA)[(rowOff + si) * 4] / 255;
+
+              let v = clamp((1 - lum - 0.16) / 0.42, 0, 1);
+              if (v <= 0) continue;
+
+              if (m > 0.001 && m < 0.999) {
+                const d = Math.abs(seed - m);
+                if (d < 0.12) {
+                  v *= d / 0.12;
+                  if (hash(i + tick, j) <= 0.4) v *= 0.3;
+                }
+              }
+
+              v *= 0.86 + 0.14 * Math.sin(t * 3.2 + seed * 40);
+
+              const cx = Math.abs((i + 0.5) / cols - 0.5);
+              v *= smooth(0.035, 0.11, cx);
+
+              const ex = cx / qxScale;
+              v *= smooth(0.85, 1.25, Math.hypot(ex, ey));
+
+              let level = 0;
+              for (let k = LEVELS.length - 1; k >= 1; k--) {
+                if (v >= LEVELS[k] - 0.13) {
+                  level = LEVELS[k];
+                  break;
+                }
+              }
+              if (level === 0) continue;
+
+              const r = R * (level === LEVELS[1] ? 0.38 : level);
+              const x = (i + 0.5) * step;
+              ctx.moveTo(x + r, y);
+              ctx.arc(x, y, r, 0, TAU);
+            }
+          }
+
+          ctx.fill();
+        }
+
+        window.__render = render;
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          tiles = buildTiles(img);
+          const t0 = performance.now();
+          function frame(now) {
+            render((now - t0) / 1000);
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        };
+        img.src = SHEET_URL;
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuToggle && mobileMenu) {
+          menuToggle.addEventListener('click', function () {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.remove('open');
+              menuToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      })();
+    </script>
+    <script type="module" src="/src/skopeOrders.ts"></script>
+  </body>
+</html>

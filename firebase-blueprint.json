@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Website build order submitted with a required JazzCash transaction ID for admin verification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique order identifier such as SKP-1234."
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "Starter One-Page",
+            "Business Landing",
+            "Multi-Page Site",
+            "Interactive Brand Site",
+            "Flagship Custom Build"
+          ],
+          "maxLength": 64
+        },
+        "pkr": {
+          "type": "string",
+          "enum": ["Rs 1,400", "Rs 2,800", "Rs 4,200", "Rs 5,700", "Rs 13,600"],
+          "maxLength": 32
+        },
+        "business": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "tid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z0-9]+$",
+          "description": "Required JazzCash transaction ID."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "tier",
+        "pkr",
+        "business",
+        "city",
+        "contact",
+        "tid",
+        "notes",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionLock": {
+      "title": "TransactionLock",
+      "description": "Unique JazzCash transaction ID lock preventing duplicate TID reuse across orders.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "createdAt"]
+    },
+    "OrderStatus": {
+      "title": "OrderStatus",
+      "description": "Non-PII public status lookup record keyed by orderId.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tier": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "pkr": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "tier", "pkr", "status", "adminNote", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Admin role marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order records containing contact PII and JazzCash TID, readable and updatable only by admins."
+    },
+    "/tids/{tid}": {
+      "schema": { "$ref": "#/entities/TransactionLock" },
+      "description": "Unique JazzCash TID lock collection ensuring each transaction ID can only be claimed once."
+    },
+    "/order_status/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderStatus" },
+      "description": "Non-PII status lookup document allowing customers with an exact order ID to check verification status."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin privilege lookup documents."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kindred",
+  "description": "We’re not building another platform. We’re building a place where people belong.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
